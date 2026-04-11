@@ -1,0 +1,31 @@
+package com.example.userservice.repository;
+
+import com.example.userservice.model.User;
+import org.springframework.stereotype.Repository;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Repository
+public class UserRepository {
+
+    private static final Map<Integer, User> users = new HashMap<>();
+
+    static {
+        users.put(1, new User(1, "Amit", "amit@test.com"));
+        users.put(2, new User(2, "Rahul", "rahul@test.com"));
+    }
+
+    public User findById(Integer id) {
+        return users.get(id);
+    }
+
+    public void save(User user) {
+        users.put(user.getId(), user);
+    }
+
+    public Map<Integer, User> findAll() {
+        return users;
+    }
+
+    public void deleteBy
